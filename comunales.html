@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de Servicios Comunales</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <span class="hoja"></span><span class="hoja"></span><span class="hoja"></span>
+    <h1>Panel de Servicios Comunales</h1>
+    <p>Organiza la recogida y avisa a los vecinos.</p>
+  </header>
+  <nav><a href="index.html">Volver a vecinos</a><button id="salir" type="button" hidden>Cerrar sesión</button></nav>
+  <main><div class="tarjeta">
+    <form id="form-acceso" novalidate>
+      <label for="usuario">Usuario</label>
+      <input id="usuario" type="text" autocomplete="username">
+      <label for="clave">Contraseña</label>
+      <input id="clave" type="password" autocomplete="current-password">
+      <p class="error" id="error-acceso" role="alert"></p>
+      <button class="boton" type="submit">Entrar</button>
+    </form>
+    <section id="panel" hidden>
+      <div class="filtros" id="filtros">
+        <button type="button" data-estado="pendiente" class="activo">Pendientes</button>
+        <button type="button" data-estado="programado">Programados</button>
+        <button type="button" data-estado="recogido">Recogidos</button>
+      </div>
+      <div id="lista"></div>
+    </section>
+  </div></main>
+  <script src="js/almacen.js"></script>
+  <script src="js/comunales.js"></script>
+</body>
+</html>

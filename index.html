@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reporta la basura de tu calle</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <span class="hoja"></span><span class="hoja"></span><span class="hoja"></span>
+    <h1>Reporta la basura de tu calle</h1>
+    <p>Cuéntanos dónde se acumula y la pasamos a Servicios Comunales.</p>
+  </header>
+  <nav>
+    <button id="tab-reportar" class="activa" type="button">Reportar</button>
+    <button id="tab-consultar" type="button">Consultar mi reporte</button>
+    <a href="comunales.html">Personal</a>
+  </nav>
+  <main><div class="tarjeta">
+    <section id="vista-reportar">
+      <form id="form-reporte" novalidate>
+        <label for="direccion">Dirección o referencia</label>
+        <input id="direccion" type="text" placeholder="Calle 10 entre 5ta y 7ma, frente al parque" autocomplete="off">
+        <p class="error" id="error-direccion" role="alert"></p>
+        <label for="descripcion">¿Qué está pasando?</label>
+        <textarea id="descripcion" rows="4" placeholder="Hace una semana que nadie recoge los desechos"></textarea>
+        <p class="error" id="error-descripcion" role="alert"></p>
+        <label for="foto">Foto (opcional, JPG o PNG)</label>
+        <input id="foto" type="file" accept="image/jpeg,image/png">
+        <p class="error" id="error-foto" role="alert"></p>
+        <img id="vista-previa" alt="Vista previa de la foto" hidden>
+        <button class="boton" type="submit">Enviar reporte</button>
+      </form>
+      <div id="confirmacion" class="confirmacion" hidden aria-live="polite">
+        <svg class="visto" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="36"/><path d="M26 43l11 11 21-23"/></svg>
+        <p>Reporte enviado. Guarda este número para consultarlo:</p>
+        <strong id="numero-reporte"></strong>
+        <button class="boton sec" type="button" id="nuevo">Hacer otro reporte</button>
+      </div>
+    </section>
+    <section id="vista-consultar" hidden>
+      <form id="form-consulta" novalidate>
+        <label for="numero">Número de reporte</label>
+        <input id="numero" type="text" placeholder="R-0001" autocomplete="off">
+        <p class="error" id="error-numero" role="alert"></p>
+        <button class="boton" type="submit">Consultar</button>
+      </form>
+      <div id="resultado" aria-live="polite"></div>
+    </section>
+  </div></main>
+  <script src="js/almacen.js"></script>
+  <script src="js/reportar.js"></script>
+  <script src="js/consultar.js"></script>
+</body>
+</html>
