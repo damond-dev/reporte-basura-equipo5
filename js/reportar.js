@@ -9,6 +9,11 @@ function mostrarError(id, mensaje) {
   document.getElementById('error-' + id).textContent = mensaje;
 }
 
+// Limpia el aviso en cuanto la persona empieza a corregir el campo.
+['direccion', 'descripcion'].forEach((id) => {
+  document.getElementById(id).addEventListener('input', () => mostrarError(id, ''));
+});
+
 // Reduce la foto para que quepa en localStorage.
 function reducirImagen(archivo) {
   return new Promise((resolver, rechazar) => {

@@ -9,6 +9,8 @@ function mostrar(consultar) {
   vistaConsultar.hidden = !consultar;
   tabR.classList.toggle('activa', !consultar);
   tabC.classList.toggle('activa', consultar);
+  tabR.setAttribute('aria-selected', String(!consultar));
+  tabC.setAttribute('aria-selected', String(consultar));
 }
 tabR.addEventListener('click', () => mostrar(false));
 tabC.addEventListener('click', () => mostrar(true));
