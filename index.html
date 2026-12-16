@@ -3,52 +3,112 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reporta puntos de basura acumulada en tu calle y consulta el estado de tu reporte.">
+  <meta name="theme-color" content="#0d3528">
   <title>Reporta la basura de tu calle</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23166149'/%3E%3Cpath d='M20 42c0-14 10-22 26-22 0 16-8 26-22 26' fill='%23f2b84b'/%3E%3Cpath d='M20 46c6-10 14-16 22-20' stroke='%230d3528' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body>
+<body class="pagina-publica">
+  <div class="fondo-decor" aria-hidden="true">
+    <span class="orbe orbe-1"></span>
+    <span class="orbe orbe-2"></span>
+    <span class="orbe orbe-3"></span>
+  </div>
+
   <header class="cabecera">
     <span class="hoja"></span><span class="hoja"></span><span class="hoja"></span>
-    <h1>Reporta la basura de tu calle</h1>
-    <p>Cuéntanos dónde se acumula y la pasamos a Servicios Comunales.</p>
+    <div class="cabecera-contenido">
+      <p class="insignia">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c0-7 4-11 9-12-1 7-4 11-9 12Zm0 0C9 16 5 14 3 9c6 0 8 4 9 12Z"/></svg>
+        Equipo 5 · Proyecto Integrador
+      </p>
+      <h1>Reporta la basura <span>de tu calle</span></h1>
+      <p class="bajada">Cuéntanos dónde se acumula y la pasamos a Servicios Comunales.</p>
+    </div>
   </header>
-  <nav>
-    <button id="tab-reportar" class="activa" type="button">Reportar</button>
-    <button id="tab-consultar" type="button">Consultar mi reporte</button>
-    <a href="comunales.html">Personal</a>
+
+  <nav class="navegacion-principal" aria-label="Secciones">
+    <button id="tab-reportar" class="activa" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      Reportar
+    </button>
+    <button id="tab-consultar" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/></svg>
+      Consultar mi reporte
+    </button>
+    <a href="comunales.html" class="enlace-personal">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      Personal
+    </a>
   </nav>
-  <main><div class="tarjeta">
-    <section id="vista-reportar">
-      <form id="form-reporte" novalidate>
-        <label for="direccion">Dirección o referencia</label>
-        <input id="direccion" type="text" placeholder="Calle 10 entre 5ta y 7ma, frente al parque" autocomplete="off">
-        <p class="error" id="error-direccion" role="alert"></p>
-        <label for="descripcion">¿Qué está pasando?</label>
-        <textarea id="descripcion" rows="4" placeholder="Hace una semana que nadie recoge los desechos"></textarea>
-        <p class="error" id="error-descripcion" role="alert"></p>
-        <label for="foto">Foto (opcional, JPG o PNG)</label>
-        <input id="foto" type="file" accept="image/jpeg,image/png">
-        <p class="error" id="error-foto" role="alert"></p>
-        <img id="vista-previa" alt="Vista previa de la foto" hidden>
-        <button class="boton" type="submit">Enviar reporte</button>
-      </form>
-      <div id="confirmacion" class="confirmacion" hidden aria-live="polite">
-        <svg class="visto" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="36"/><path d="M26 43l11 11 21-23"/></svg>
-        <p>Reporte enviado. Guarda este número para consultarlo:</p>
-        <strong id="numero-reporte"></strong>
-        <button class="boton sec" type="button" id="nuevo">Hacer otro reporte</button>
-      </div>
-    </section>
-    <section id="vista-consultar" hidden>
-      <form id="form-consulta" novalidate>
-        <label for="numero">Número de reporte</label>
-        <input id="numero" type="text" placeholder="R-0001" autocomplete="off">
-        <p class="error" id="error-numero" role="alert"></p>
-        <button class="boton" type="submit">Consultar</button>
-      </form>
-      <div id="resultado" aria-live="polite"></div>
-    </section>
-  </div></main>
+
+  <main>
+    <div class="tarjeta">
+      <section id="vista-reportar">
+        <form id="form-reporte" novalidate>
+          <div class="campo">
+            <label for="direccion">Dirección o referencia</label>
+            <div class="campo-control">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.5 7-12a7 7 0 1 0-14 0c0 6.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              <input id="direccion" type="text" placeholder="Calle 10 entre 5ta y 7ma, frente al parque" autocomplete="off">
+            </div>
+            <p class="error" id="error-direccion" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="descripcion">¿Qué está pasando?</label>
+            <textarea id="descripcion" rows="4" placeholder="Hace una semana que nadie recoge los desechos"></textarea>
+            <p class="error" id="error-descripcion" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="foto">Foto <span class="opcional">(opcional, JPG o PNG)</span></label>
+            <input id="foto" type="file" accept="image/jpeg,image/png">
+            <p class="error" id="error-foto" role="alert"></p>
+            <img id="vista-previa" alt="Vista previa de la foto" hidden>
+          </div>
+
+          <button class="boton" type="submit">
+            Enviar reporte
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+
+        <div id="confirmacion" class="confirmacion" hidden aria-live="polite">
+          <svg class="visto" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="36"/><path d="M26 43l11 11 21-23"/></svg>
+          <h2>¡Reporte enviado!</h2>
+          <p>Guarda este número para consultarlo:</p>
+          <strong id="numero-reporte"></strong>
+          <button class="boton sec" type="button" id="nuevo">Hacer otro reporte</button>
+        </div>
+      </section>
+
+      <section id="vista-consultar" hidden>
+        <form id="form-consulta" novalidate>
+          <div class="campo">
+            <label for="numero">Número de reporte</label>
+            <div class="campo-control">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16l-3-2-3 2-3-2-3 2V4Z"/><path d="M9 9h6M9 13h4"/></svg>
+              <input id="numero" type="text" placeholder="R-0001" autocomplete="off">
+            </div>
+            <p class="error" id="error-numero" role="alert"></p>
+          </div>
+          <button class="boton" type="submit">
+            Consultar
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+        <div id="resultado" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p><strong>Equipo 5</strong> · Melanie Castelo, Claudia Fonseca, Hector Hernández, Jorge Rodríguez, Anthony Travieso y Kevin Verdecia.</p>
+    <p class="pie-nota">Prototipo académico · Los reportes se guardan solo en este navegador.</p>
+  </footer>
+
   <script src="js/almacen.js"></script>
   <script src="js/reportar.js"></script>
   <script src="js/consultar.js"></script>

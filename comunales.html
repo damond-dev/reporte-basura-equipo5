@@ -3,34 +3,147 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Panel de Servicios Comunales para gestionar los reportes de basura acumulada.">
+  <meta name="theme-color" content="#0d3528">
   <title>Panel de Servicios Comunales</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23166149'/%3E%3Cpath d='M20 42c0-14 10-22 26-22 0 16-8 26-22 26' fill='%23f2b84b'/%3E%3Cpath d='M20 46c6-10 14-16 22-20' stroke='%230d3528' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body>
-  <header class="cabecera">
+<body class="pagina-admin">
+  <div class="fondo-decor" aria-hidden="true">
+    <span class="orbe orbe-1"></span>
+    <span class="orbe orbe-2"></span>
+    <span class="orbe orbe-3"></span>
+  </div>
+
+  <header class="cabecera cabecera-admin">
     <span class="hoja"></span><span class="hoja"></span><span class="hoja"></span>
-    <h1>Panel de Servicios Comunales</h1>
-    <p>Organiza la recogida y avisa a los vecinos.</p>
+    <div class="cabecera-contenido">
+      <p class="insignia">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c0-7 4-11 9-12-1 7-4 11-9 12Zm0 0C9 16 5 14 3 9c6 0 8 4 9 12Z"/></svg>
+        Equipo 5 · Panel interno
+      </p>
+      <h1>Panel de Servicios Comunales</h1>
+      <p class="bajada">Organiza la recogida y avisa a los vecinos.</p>
+    </div>
   </header>
-  <nav><a href="index.html">Volver a vecinos</a><button id="salir" type="button" hidden>Cerrar sesión</button></nav>
-  <main><div class="tarjeta">
-    <form id="form-acceso" novalidate>
-      <label for="usuario">Usuario</label>
-      <input id="usuario" type="text" autocomplete="username">
-      <label for="clave">Contraseña</label>
-      <input id="clave" type="password" autocomplete="current-password">
-      <p class="error" id="error-acceso" role="alert"></p>
-      <button class="boton" type="submit">Entrar</button>
-    </form>
-    <section id="panel" hidden>
-      <div class="filtros" id="filtros">
-        <button type="button" data-estado="pendiente" class="activo">Pendientes</button>
-        <button type="button" data-estado="programado">Programados</button>
-        <button type="button" data-estado="recogido">Recogidos</button>
-      </div>
-      <div id="lista"></div>
-    </section>
-  </div></main>
+
+  <nav class="navegacion-principal navegacion-admin" aria-label="Navegación del panel">
+    <a href="index.html" class="enlace-volver">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      Volver a vecinos
+    </a>
+    <button id="salir" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></svg>
+      Cerrar sesión
+    </button>
+  </nav>
+
+  <main class="main-admin">
+    <div class="tarjeta tarjeta-admin">
+      <form id="form-acceso" novalidate>
+        <div class="acceso-info">
+          <span class="acceso-icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          </span>
+          <h2>Acceso del personal</h2>
+          <p class="acceso-texto">Entra para revisar los reportes de los vecinos y actualizar su estado.</p>
+          <ul class="acceso-lista">
+            <li>Consulta reportes por estado</li>
+            <li>Programa la recogida en tu zona</li>
+            <li>Marca los puntos ya recogidos</li>
+          </ul>
+          <div class="credenciales-demo">
+            <p class="demo-titulo">Credenciales de prueba</p>
+            <p class="demo-nota">Visibles para cualquiera que quiera probar el prototipo.</p>
+            <dl>
+              <div><dt>Usuario</dt><dd><code>comunales</code></dd></div>
+              <div><dt>Contraseña</dt><dd><code>comunales2026</code></dd></div>
+            </dl>
+            <button type="button" id="rellenar" class="boton-demo">Usar estas credenciales</button>
+          </div>
+        </div>
+
+        <div class="acceso-form">
+          <h2>Iniciar sesión</h2>
+          <p class="acceso-sub">Ingresa con tu cuenta de Servicios Comunales.</p>
+          <div class="campo">
+            <label for="usuario">Usuario</label>
+            <div class="campo-control">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg>
+              <input id="usuario" type="text" autocomplete="username" placeholder="comunales">
+            </div>
+          </div>
+          <div class="campo">
+            <label for="clave">Contraseña</label>
+            <div class="campo-clave">
+              <input id="clave" type="password" autocomplete="current-password" placeholder="••••••••">
+              <button type="button" id="ver-clave" class="ojo" aria-label="Mostrar contraseña">Mostrar</button>
+            </div>
+          </div>
+          <p class="error" id="error-acceso" role="alert"></p>
+          <button class="boton" type="submit">
+            Entrar al panel
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </form>
+
+      <section id="panel" hidden>
+        <div class="panel-cabecera">
+          <div>
+            <p class="panel-etiqueta">Bandeja de reportes</p>
+            <h2>Reportes ciudadanos</h2>
+          </div>
+          <span class="sesion-badge"><span></span>Sesión de personal activa</span>
+        </div>
+
+        <div class="estadisticas" aria-label="Resumen de reportes">
+          <article class="estadistica pendiente">
+            <span class="estadistica-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="8"/></svg>
+            </span>
+            <div>
+              <strong id="cont-pendiente">0</strong>
+              <span>Pendientes</span>
+            </div>
+          </article>
+          <article class="estadistica programado">
+            <span class="estadistica-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+            </span>
+            <div>
+              <strong id="cont-programado">0</strong>
+              <span>Programados</span>
+            </div>
+          </article>
+          <article class="estadistica recogido">
+            <span class="estadistica-icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>
+            </span>
+            <div>
+              <strong id="cont-recogido">0</strong>
+              <span>Recogidos</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="filtros" id="filtros" role="tablist" aria-label="Filtrar reportes por estado">
+          <button type="button" data-estado="pendiente" class="activo">Pendientes <span class="contador">0</span></button>
+          <button type="button" data-estado="programado">Programados <span class="contador">0</span></button>
+          <button type="button" data-estado="recogido">Recogidos <span class="contador">0</span></button>
+        </div>
+
+        <div id="lista"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p><strong>Equipo 5</strong> · Panel de Servicios Comunales</p>
+    <p class="pie-nota">Prototipo académico · El acceso es simulado y los datos se guardan en este navegador.</p>
+  </footer>
+
   <script src="js/almacen.js"></script>
   <script src="js/comunales.js"></script>
 </body>
